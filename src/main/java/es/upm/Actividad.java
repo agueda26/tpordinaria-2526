@@ -13,92 +13,138 @@ public class Actividad {
     public static final int ERROR_RECURSOS_COMPLETOS = 2;
     public static final int ERROR_COMENTARIOS_COMPLETOS = 3;
 
-    public Actividad(String nombre,
-                     int maxRecursos,
-                     int maxComentarios) {
+    private String nombre;
+    private String descripcion;
+    private double precio;
+    private int duracionMinutos;
+    private int maxRecursos;
+    private int maxComentarios;
+    private String[] recursos;
+    private String[] comentarios;
+    private int numRecursos;
+    private int numComentarios;
+
+    public Actividad(String nombre, int maxRecursos, int maxComentarios) {//IMPORTANTE EL ORDEN this.
+        this.nombre= nombre;
+        this.descripcion=" ";
+        this.precio=0.0;
+        this.duracionMinutos=0;
+        this.maxRecursos=maxRecursos;
+        this.maxComentarios=maxComentarios;
+        this.recursos= new String[maxRecursos];
+        this.comentarios= new String[maxComentarios];
+        this.numComentarios=0;
+        this.numRecursos=0;
+
         // Crea una actividad con límites máximos para recursos y comentarios
     }
     public String getNombre() {
         // Devuelve el nombre de la actividad
-        return null; // @todo MODIFICAR PARA DEVOLVER EL NOMBRE
+        return nombre; // @todo MODIFICAR PARA DEVOLVER EL NOMBRE
     }
 
     public String getDescripcion() {
         // Devuelve la descripción de la actividad
-        return null; // @todo MODIFICAR PARA DEVOLVER LA DESCRIPCIÓN
+        return descripcion; // @todo MODIFICAR PARA DEVOLVER LA DESCRIPCIÓN
     }
     public void setDescripcion(String descripcion) {
+        this.descripcion=descripcion;
         // Setea la descripción de la actividad
     }
 
     public double getPrecio() {
         // Devuelve el precio de la actividad
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL PRECIO
+        return precio; // @todo MODIFICAR PARA DEVOLVER EL PRECIO
     }
     public void setPrecio(double precio) {
+        this.precio=precio;
         // Setea el precio de la actividad
     }
 
     public int getDuracionMinutos() {
         // Devuelve la duración de la actividad
-        return 0; // @todo MODIFICAR PARA DEVOLVER LA DURACIÓN
+        return duracionMinutos; // @todo MODIFICAR PARA DEVOLVER LA DURACIÓN
     }
     public void setDuracionMinutos(int duracionMinutos) {
+        this.duracionMinutos=duracionMinutos;
         // Setea la duración de la actividad
     }
 
     public int getMaxRecursos() {
         // Devuelve el máximo de recursos que puede usar la actividad
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE RECURSOS
+        return maxRecursos; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE RECURSOS
     }
 
     public int getMaxComentarios() {
         // Devuelve el máximo de comentarios que puede haber en la actividad
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE COMENTARIOS
+        return maxComentarios; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE COMENTARIOS
     }
 
     public int agregarRecurso(String recurso) {
+        if (recurso == null || recurso==" ") {
+            return ERROR_VALOR_INVALIDO; // recurso inválido
+        }
+        if (numRecursos >= maxRecursos) {
+            return ERROR_RECURSOS_COMPLETOS; // ya está lleno
+        }
+        recursos[numRecursos] = recurso;
+        numRecursos++;
         // Agrega un recurso a la actividad si no se ha alcanzado el máximo.
-        return 0; // @todo MODIFICAR PARA DEVOLVER CÓDIGO DE EXITO/ERROR
+        return EXITO; // @todo MODIFICAR PARA DEVOLVER CÓDIGO DE EXITO/ERROR
     }
 
     public int agregarComentario(String comentario) {
+        if (comentario == null || comentario==" ") {
+            return ERROR_VALOR_INVALIDO; // comentario inválido
+        }
+        if (numComentarios >= maxComentarios) {
+            return ERROR_COMENTARIOS_COMPLETOS; // ya está lleno
+        }
+        comentarios[numComentarios] = comentario;
+        numComentarios++;
         // Agrega un comentario a la actividad si no se ha alcanzado el máximo.
-        return 0; // @todo MODIFICAR PARA DEVOLVER CÓDIGO DE EXITO/ERROR
+        return EXITO; // @todo MODIFICAR PARA DEVOLVER CÓDIGO DE EXITO/ERROR
     }
 
     public String[] getRecursos() {
         // Devuelve el array interno de recursos (puede estar parcialmente lleno)
-        return null; // @todo MODIFICAR PARA DEVOLVER EL ARRAY DE RECURSOS
+        return recursos; // @todo MODIFICAR PARA DEVOLVER EL ARRAY DE RECURSOS
     }
 
     public String[] getComentarios() {
         // Devuelve el array interno de comentarios (puede estar parcialmente lleno).
-        return null; // @todo MODIFICAR PARA DEVOLVER EL ARRAY DE COMENTARIOS
+        return comentarios; // @todo MODIFICAR PARA DEVOLVER EL ARRAY DE COMENTARIOS
     }
 
     public boolean recursosCompletos() {
+        if(numRecursos>=maxRecursos){
+            return true;
+        }
         // Devuelve si se alcanzó el máximo de recursos
-        return true; // @todo MODIFICAR PARA DEVOLVER SI EL ARRAY DE RECURSOS ESTÁ LLENO
+        return false; // @todo MODIFICAR PARA DEVOLVER SI EL ARRAY DE RECURSOS ESTÁ LLENO
     }
 
     public boolean comentariosCompletos() {
+        if(numComentarios>=maxComentarios){
+            return true;
+        }
         // Devuelve si se alcanzó el máximo de comentarios
-        return true; // @todo MODIFICAR PARA DEVOLVER SI EL ARRAY DE COMENTARIOS ESTÁ LLENO
+        return false; // @todo MODIFICAR PARA DEVOLVER SI EL ARRAY DE COMENTARIOS ESTÁ LLENO
     }
 
     public int getNumRecursos() {
         // Devuelve el número actual de recursos almacenados
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RECURSOS
+        return numRecursos; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RECURSOS
     }
 
     public int getNumComentarios() {
         // Devuelve el número actual de comentarios almacenados
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE COMENTARIOS
+        return numComentarios; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE COMENTARIOS
     }
 
     @Override
     public String toString() {
+        String recursos= String.join()
         // Devuelve la representación textual completa de la actividad
         return null; // @todo MODIFICAR PARA DEVOLVER LA REPRESENTACIÓN TEXTUAL
     }
