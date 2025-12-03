@@ -3,6 +3,9 @@ package es.upm;
 import java.io.BufferedReader;
 import java.io.IOException;
 
+import static es.upm.Utilidades.formatearDuracion;
+import static es.upm.Utilidades.formatearPrecio;
+
 public class Actividad {
 
     // ---------------------------
@@ -81,7 +84,7 @@ public class Actividad {
     }
 
     public int agregarRecurso(String recurso) {
-        if (recurso == null || recurso==" ") {
+        if (recurso == null || recurso.trim().isEmpty()) {
             return ERROR_VALOR_INVALIDO; // recurso inválido
         }
         if (numRecursos >= maxRecursos) {
@@ -94,7 +97,7 @@ public class Actividad {
     }
 
     public int agregarComentario(String comentario) {
-        if (comentario == null || comentario==" ") {
+        if (comentario == null || comentario.trim().isEmpty()) {//el trim sirve para leer unicamente el primer caracter y en caso de ser en lanco ya da  error
             return ERROR_VALOR_INVALIDO; // comentario inválido
         }
         if (numComentarios >= maxComentarios) {
@@ -144,20 +147,42 @@ public class Actividad {
 
     @Override
     public String toString() {
-        String recursos= String.join()
+        String comentariosTexto="Comentarios:\n" ;//<numComentarios + " Comentarios:\n";
+        for (int i = 0; i < numComentarios; i++) {
+            comentariosTexto += (i + 1) + ". " + comentarios[i] + "\n";
+        }
+        String recursosTexto= "Recursos:\n";
+        for(int i =0; i<numRecursos; i++){
+            recursosTexto+= "- "+recursos[i]+"\n";
+        }
+        return ("Actividad: " + nombre+"\n"+"Descripción: " + descripcion+"\n"+
+                "Precio: " + formatearPrecio(precio)+"\n"+
+                "Duración: " + formatearDuracion(duracionMinutos)+"\n"+
+                recursosTexto+comentariosTexto);
         // Devuelve la representación textual completa de la actividad
-        return null; // @todo MODIFICAR PARA DEVOLVER LA REPRESENTACIÓN TEXTUAL
+        // @todo MODIFICAR PARA DEVOLVER LA REPRESENTACIÓN TEXTUAL
     }
 
     public String toRawString() {
+        String comentariosTexto="COMENTARIOS\n" ;//<numComentarios + " Comentarios:\n";
+        for (int i = 0; i < numComentarios; i++) {
+            comentariosTexto +=comentarios[i] + "\n";
+        }
+        String recursosTexto= "";
+        for(int i =0; i<numRecursos; i++){
+            recursosTexto+= recursos[i]+"\n";
+        }
+        return (nombre+"\n"+descripcion+"\n"+precio+"\n"+
+                duracionMinutos+"\n"+recursosTexto+comentariosTexto+ "-----\n");
         // Devuelve la representación textual compacta para guardado/carga
-        return null; // @todo MODIFICAR PARA DEVOLVER LA REPRESENTACIÓN TEXTUAL COMPACTA
+        // @todo MODIFICAR PARA DEVOLVER LA REPRESENTACIÓN TEXTUAL COMPACTA
     }
 
     public static Actividad fromBufferedReader(
             BufferedReader reader,
             int maxRecursos,
             int maxComentarios) throws IOException {
+
         // Devuelve la actividad leída de un BufferedReader
         return null; // @todo MODIFICAR PARA DEVOLVER LA ACTIVIDAD LEÍDA
     }

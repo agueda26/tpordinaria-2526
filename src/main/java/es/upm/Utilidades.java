@@ -22,7 +22,7 @@ public class Utilidades {
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         int num;
         do{
-            System.out.print("mensaje");
+            System.out.print(mensaje);
             num=teclado.nextInt();
         }while(num<minimo||num>maximo);
         // Muestra un mensaje y lee un número entero en el rango [minimo, maximo]
@@ -32,7 +32,7 @@ public class Utilidades {
     public static double leerDouble(Scanner teclado, String mensaje, double minimo, double maximo) {
         double num;
         do{
-            System.out.print("mensaje");
+            System.out.print(mensaje);
             num=teclado.useLocale(Locale.US).nextDouble();
         }while(num<minimo||num>maximo);
         // Muestra un mensaje y lee un número decimal en el rango [minimo, maximo]
@@ -40,11 +40,40 @@ public class Utilidades {
     }
 
     public static String leerHora(Scanner teclado, String mensaje) {
-        System.out.print(mensaje);
-        String hora= teclado.nextLine();
-        // Muestra un mensaje y lee una hora en formato "HH:MM"
-        return hora; // @todo MODIFICAR PARA DEVOLVER LA HORA LEÍDA
+        int hora = 0, minutos = 0;
+        String horaIntroducida;
+        boolean esValida = false;
+        do {System.out.print(mensaje);
+            horaIntroducida = teclado.nextLine();
+
+            if (horaIntroducida.length() != 5 || horaIntroducida.charAt(2) != ':') {
+                System.out.println("Error: Formato incorrecto. Debe ser HH:MM (ej. 09:30).");
+            }
+
+            try {
+                String[] partes = horaIntroducida.split(":");
+                hora = Integer.parseInt(partes[0]);
+                minutos = Integer.parseInt(partes[1]);
+                if (hora >= 0 && hora <= 23 && minutos >= 0 && minutos <= 59) {
+                    esValida = true;
+                } else {
+                    System.out.println("Error: Hora fuera de rango. Debe ser de 00:00 a 23:59.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Error: La hora y los minutos deben ser numéricos.");
+            }
+            catch (IndexOutOfBoundsException e) {
+                System.out.println("Error: Formato incorrecto");
+            }
+        } while (!esValida);
+        return String.format("%02d:%02d",hora,minutos);
     }
+        /*System.out.print(mensaje);
+        String hora= teclado.nextLine();*/
+    // Muestra un mensaje y lee una hora en formato "HH:MM"
+    // @todo MODIFICAR PARA DEVOLVER LA HORA LEÍDA
+
 
     // =========================================================================
     // Métodos de conversión de formatos
