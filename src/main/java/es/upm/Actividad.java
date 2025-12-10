@@ -182,7 +182,6 @@ public class Actividad {
             BufferedReader reader,
             int maxRecursos,
             int maxComentarios) throws IOException {
-
         // Devuelve la actividad leída de un BufferedReader
         return null; // @todo MODIFICAR PARA DEVOLVER LA ACTIVIDAD LEÍDA
     }
