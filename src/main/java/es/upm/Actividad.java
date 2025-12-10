@@ -31,7 +31,7 @@ public class Actividad {
         this.nombre= nombre;
         this.descripcion=" ";
         this.precio=0.0;
-        this.duracionMinutos=0;
+        this.duracionMinutos=duracionMinutos;
         this.maxRecursos=maxRecursos;
         this.maxComentarios=maxComentarios;
         this.recursos= new String[maxRecursos];
@@ -182,7 +182,23 @@ public class Actividad {
             BufferedReader reader,
             int maxRecursos,
             int maxComentarios) throws IOException {
+        String nombre= reader.readLine();
+        Actividad actLeida= new Actividad(nombre, maxRecursos, maxComentarios);
+        String descripcion= reader.readLine();
+        actLeida.setDescripcion(descripcion);
+        double precio = Double.parseDouble(reader.readLine());
+        actLeida.setPrecio(precio);
+        int duracion= Integer.parseInt(reader.readLine());
+        actLeida.setDuracionMinutos(duracion);
+        String recurso;
+        while((recurso=reader.readLine())!=null && !(recurso.equals("COMENTARIOS"))){
+            actLeida.agregarRecurso(recurso);
+        }
+        String comentario;
+        while((comentario=reader.readLine())!=null && !(comentario.equals("-----"))){
+            actLeida.agregarComentario(comentario);
+        }
         // Devuelve la actividad leída de un BufferedReader
-        return null; // @todo MODIFICAR PARA DEVOLVER LA ACTIVIDAD LEÍDA
+        return actLeida; // @todo MODIFICAR PARA DEVOLVER LA ACTIVIDAD LEÍDA
     }
 }
