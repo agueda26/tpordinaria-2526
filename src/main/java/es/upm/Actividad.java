@@ -8,7 +8,7 @@ import static es.upm.Utilidades.formatearPrecio;
 
 public class Actividad {
 
-    // ----------------------------
+    // -----------------------------
     // Constantes de códigos de error
     // ---------------------------
     public static final int EXITO = 0;
